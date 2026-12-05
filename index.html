@@ -1,0 +1,867 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4b202d">
+
+<title>a little place called you.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --wine: #542532;
+    --wine-light: #794451;
+    --rose: #bd8990;
+    --cream: #f8f0e7;
+    --paper: #fffaf3;
+    --ink: #48343a;
+    --muted: #987e7d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--rose);
+    color: white;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* INTRO */
+
+.intro {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 24px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 10% 20%, #e8d5c9 0, transparent 35%),
+        radial-gradient(circle at 90% 80%, #dfc1c0 0, transparent 35%),
+        var(--cream);
+}
+
+.intro-content {
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--wine-light);
+    margin-bottom: 22px;
+}
+
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(43px, 11vw, 66px);
+    line-height: 1.08;
+    color: var(--wine);
+}
+
+.intro h1 em {
+    color: var(--rose);
+}
+
+.intro-subtitle {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 19px;
+    color: var(--muted);
+    margin-top: 17px;
+}
+
+.hero-photo {
+    width: 190px;
+    height: 230px;
+    padding: 9px 9px 30px;
+    background: white;
+    margin: 34px auto 30px;
+    transform: rotate(-3deg);
+    box-shadow: 0 12px 35px #54253220;
+    transition: transform .4s ease;
+}
+
+.hero-photo:hover {
+    transform: rotate(1deg) scale(1.04);
+}
+
+.hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-fallback {
+    width: 100%;
+    height: 100%;
+    background: #eadbd2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--wine);
+    font-family: 'Patrick Hand', cursive;
+    padding: 15px;
+    font-size: 16px;
+}
+
+.scroll-link {
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--wine);
+    border-bottom: 1px solid var(--rose);
+    padding-bottom: 7px;
+}
+
+.decor {
+    position: absolute;
+    color: #a66b77;
+    opacity: .35;
+    font-size: 25px;
+}
+
+.decor.one {
+    top: 12%;
+    left: 10%;
+}
+
+.decor.two {
+    bottom: 13%;
+    right: 10%;
+}
+
+.decor.three {
+    top: 25%;
+    right: 9%;
+    font-size: 15px;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #f8f0e7ed;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #54253215;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 17px 10px;
+}
+
+nav a {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--wine);
+}
+
+nav a:hover {
+    color: var(--rose);
+}
+
+/* GENERAL SECTIONS */
+
+section.content {
+    max-width: 780px;
+    margin: auto;
+    padding: 95px 25px;
+}
+
+.section-label {
+    color: var(--rose);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--wine);
+    font-size: clamp(34px, 8vw, 48px);
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    max-width: 480px;
+}
+
+/* ABOUT */
+
+.about-card {
+    margin-top: 35px;
+    background: var(--paper);
+    padding: 30px;
+    border: 1px solid #54253212;
+    box-shadow: 0 10px 35px #54253208;
+    position: relative;
+}
+
+.about-card::before {
+    content: "✿";
+    position: absolute;
+    top: -18px;
+    right: 25px;
+    color: var(--rose);
+    font-size: 30px;
+}
+
+.about-card p {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.9;
+    color: var(--wine-light);
+}
+
+/* LITTLE THINGS */
+
+.little-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    margin-top: 35px;
+}
+
+.little-card {
+    background: #efe1d9;
+    padding: 23px 18px;
+    min-height: 140px;
+    transition: transform .3s ease;
+}
+
+.little-card:nth-child(2) {
+    background: #ead7d5;
+}
+
+.little-card:nth-child(3) {
+    background: #e8ddd0;
+}
+
+.little-card:nth-child(4) {
+    background: #eadde0;
+}
+
+.little-card:hover {
+    transform: translateY(-5px);
+}
+
+.little-card span {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 13px;
+}
+
+.little-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--wine);
+    margin-bottom: 7px;
+}
+
+.little-card p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+/* MUSIC */
+
+.music-section {
+    background: var(--wine);
+    color: var(--cream);
+    padding: 85px 25px;
+}
+
+.music-inner {
+    max-width: 650px;
+    margin: auto;
+}
+
+.music-section .section-label {
+    color: #d4a5a7;
+}
+
+.music-section .section-title {
+    color: var(--cream);
+}
+
+.music-section .section-description {
+    color: #d4babe;
+}
+
+.music-player {
+    margin-top: 35px;
+    padding: 25px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff20;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.album-cover {
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+    object-fit: cover;
+    background: #79515a;
+    border-radius: 3px;
+}
+
+.music-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.music-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.music-info p {
+    font-size: 11px;
+    color: #d6b6b9;
+    margin-top: 5px;
+}
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 17px;
+}
+
+.play-button {
+    width: 39px;
+    height: 39px;
+    border: none;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--wine);
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.play-button:active {
+    transform: scale(.9);
+}
+
+.play-status {
+    font-size: 10px;
+    color: #e4c8cb;
+}
+
+.wave {
+    height: 35px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 18px;
+    opacity: .7;
+}
+
+.wave span {
+    width: 3px;
+    height: 7px;
+    background: #e9c1c5;
+    border-radius: 5px;
+}
+
+.wave.playing span {
+    animation: wave .7s ease-in-out infinite alternate;
+}
+
+.wave span:nth-child(2n) {
+    animation-delay: .2s;
+}
+
+.wave span:nth-child(3n) {
+    animation-delay: .4s;
+}
+
+@keyframes wave {
+    from { height: 5px; }
+    to { height: 30px; }
+}
+
+/* LETTER */
+
+.letter {
+    background: var(--paper);
+    margin-top: 35px;
+    padding: 35px 28px;
+    border: 1px solid #54253215;
+    box-shadow: 0 15px 40px #5425320c;
+}
+
+.letter-date {
+    font-family: 'Patrick Hand', cursive;
+    color: var(--rose);
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.letter h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+    color: var(--wine);
+    margin-bottom: 18px;
+}
+
+.letter p {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    line-height: 2;
+    color: var(--wine-light);
+    white-space: pre-line;
+}
+
+.signature {
+    font-family: 'Patrick Hand', cursive;
+    color: var(--rose);
+    font-size: 23px;
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    background: #eadbd3;
+    padding: 45px 20px;
+}
+
+footer p {
+    font-family: 'Playfair Display', serif;
+    color: var(--wine);
+    font-size: 20px;
+}
+
+footer small {
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* ANIMATIONS */
+
+.fade {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 480px) {
+    nav {
+        gap: 17px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .music-player {
+        padding: 17px;
+        gap: 15px;
+    }
+
+    .album-cover {
+        width: 85px;
+        height: 85px;
+    }
+
+    .music-info h3 {
+        font-size: 17px;
+    }
+
+    .letter {
+        padding: 27px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOMEPAGE -->
+
+<header class="intro" id="home">
+
+    <span class="decor one">✿</span>
+    <span class="decor two">♡</span>
+    <span class="decor three">✧</span>
+
+    <div class="intro-content">
+
+        <p class="eyebrow">a collection of little things</p>
+
+        <h1>a little place<br>
+        called <em>you.</em></h1>
+
+        <p class="intro-subtitle">
+            some things are too lovely to keep to myself.
+        </p>
+
+        <div class="hero-photo">
+            <img
+                src="kim.png"
+                alt="A favorite photograph"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+            >
+            <div class="photo-fallback" style="display:none;">
+                your favorite picture goes here ♡
+            </div>
+        </div>
+
+        <a href="#about" class="scroll-link">
+            take a little look ↓
+        </a>
+
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#little-things">LITTLE THINGS</a>
+    <a href="#music">MUSIC</a>
+    <a href="#letter">LETTER</a>
+</nav>
+
+<!-- ABOUT -->
+
+<section class="content fade" id="about">
+
+    <p class="section-label">01 — a little introduction</p>
+
+    <h2 class="section-title">
+        Why this little place?
+    </h2>
+
+    <p class="section-description">
+        Not everything needs a reason to exist.
+        Sometimes, something simply deserves
+        a little space of its own.
+    </p>
+
+    <div class="about-card">
+        <p>
+            I thought I'd make a little corner of the
+            internet where I could put things I like,
+            things I remember, and things that make
+            ordinary days feel a little less ordinary.
+        </p>
+    </div>
+
+</section>
+
+<!-- LITTLE THINGS -->
+
+<section class="content fade" id="little-things">
+
+    <p class="section-label">02 — the little details</p>
+
+    <h2 class="section-title">
+        Little things I adore.
+    </h2>
+
+    <p class="section-description">
+        It's funny how the smallest things
+        can leave the biggest impressions.
+    </p>
+
+    <div class="little-grid">
+
+        <div class="little-card">
+            <span>☁</span>
+            <h3>The little moments</h3>
+            <p>Those ordinary moments that somehow become special.</p>
+        </div>
+
+        <div class="little-card">
+            <span>♡</span>
+            <h3>The little details</h3>
+            <p>Things people might overlook but are worth remembering.</p>
+        </div>
+
+        <div class="little-card">
+            <span>✿</span>
+            <h3>The happy things</h3>
+            <p>Small reasons to smile on an otherwise ordinary day.</p>
+        </div>
+
+        <div class="little-card">
+            <span>✧</span>
+            <h3>The memories</h3>
+            <p>Moments that deserve to stay a little longer.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MUSIC -->
+
+<section class="music-section fade" id="music">
+
+    <div class="music-inner">
+
+        <p class="section-label">03 — a song for the moment</p>
+
+        <h2 class="section-title">
+            Press play.
+        </h2>
+
+        <p class="section-description">
+            Some feelings are easier to explain
+            through a song.
+        </p>
+
+        <div class="music-player">
+
+            <img
+                class="album-cover"
+                src="exception.jpeg"
+                alt="Album cover"
+                onerror="this.style.opacity='.25';"
+            >
+
+            <div class="music-info">
+
+                <h3>The Only Exception</h3>
+
+                <p>Paramore</p>
+
+                <div class="music-controls">
+
+                    <button
+                        class="play-button"
+                        id="playButton"
+                        type="button"
+                        aria-label="Play music"
+                    >▶</button>
+
+                    <span class="play-status" id="playStatus">
+                        ready when you are.
+                    </span>
+
+                </div>
+
+                <div class="wave" id="wave">
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <audio id="musicAudio" preload="none">
+            <source src="The Only Exception.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+    </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="content fade" id="letter">
+
+    <p class="section-label">04 — something to keep</p>
+
+    <h2 class="section-title">
+        A little letter.
+    </h2>
+
+    <p class="section-description">
+        Some words that deserve their own page.
+    </p>
+
+    <div class="letter">
+
+        <div class="letter-date">
+            whenever you need a reminder ♡
+        </div>
+
+        <h3>To someone special,</h3>
+
+        <p>
+I don't really know how to put everything into words.
+
+But I hope you know that there are people who appreciate the little things about you.
+
+The way you smile, the way you talk, the little things you probably don't even notice about yourself.
+
+I hope life is gentle with you.
+
+And I hope you never forget how lovely it is to simply be you.
+        </p>
+
+        <div class="signature">
+            with a little warmth, ♡
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>and that's a little place called you.</p>
+
+    <small>MADE WITH A LITTLE BIT OF LOVE · ♡</small>
+
+</footer>
+
+<script>
+
+/* MUSIC PLAYER */
+
+const audio = document.getElementById("musicAudio");
+const playButton = document.getElementById("playButton");
+const playStatus = document.getElementById("playStatus");
+const wave = document.getElementById("wave");
+
+function updatePlayer() {
+    if (audio.paused) {
+        playButton.textContent = "▶";
+        playButton.setAttribute("aria-label", "Play music");
+        playStatus.textContent = "ready when you are.";
+        wave.classList.remove("playing");
+    } else {
+        playButton.textContent = "Ⅱ";
+        playButton.setAttribute("aria-label", "Pause music");
+        playStatus.textContent = "now playing...";
+        wave.classList.add("playing");
+    }
+}
+
+playButton.addEventListener("click", async function() {
+
+    if (audio.paused) {
+
+        try {
+            await audio.play();
+        } catch (error) {
+            playStatus.textContent = "check your music file.";
+        }
+
+    } else {
+
+        audio.pause();
+
+    }
+
+    updatePlayer();
+
+});
+
+audio.addEventListener("play", updatePlayer);
+audio.addEventListener("play", updatePlayer);
+audio.addEventListener("pause", updatePlayer);
+audio.addEventListener("ended", updatePlayer);
+
+/* FADE-IN ANIMATIONS */
+
+const fadeElements = document.querySelectorAll(".fade");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    fadeElements.forEach(function(element) {
+        observer.observe(element);
+    });
+
+} else {
+
+    fadeElements.forEach(function(element) {
+        element.classList.add("visible");
+    });
+
+}
+
+</script>
+
+</body>
+  </html>
+  
